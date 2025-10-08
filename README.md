@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Portfolio Minh Thiện
 
-## Getting Started
+Dự án Next.js sử dụng App Router (Next 15) để hiển thị portfolio và blog cá nhân. Nội dung được chuyển đổi từ bộ HTML tĩnh trong thư mục gốc.
 
-First, run the development server:
+## Lệnh cơ bản
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sau đó mở `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `npm run build`: build production (đã cấu hình SSG cho từng bài viết)
+- `npm run lint`: chạy ESLint với cấu hình Next.js mặc định
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Cấu trúc chính
 
-## Learn More
+- `app/page.tsx`: trang landing chính
+- `app/blog/page.tsx`: danh sách bài viết
+- `app/posts/[slug]/page.tsx`: trang bài viết tĩnh
+- `app/components/`: các thành phần chung (header, footer)
+- `app/data/posts.ts`: nội dung bài viết dạng dữ liệu
+- `app/globals.css`: stylesheet được port từ dự án HTML ban đầu
 
-To learn more about Next.js, take a look at the following resources:
+## Ảnh & phông chữ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Ảnh được lấy từ Unsplash với cấu hình `next.config.ts` cho phép domain từ xa.
+- Font sử dụng `Source Sans 3` thông qua `next/font`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Ghi chú
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Form liên hệ và newsletter là form tĩnh (placeholder `action="#"`).
+- Nếu cần thêm bài viết mới, chỉ cần bổ sung vào `app/data/posts.ts` và Next.js sẽ tự SSG khi build.
